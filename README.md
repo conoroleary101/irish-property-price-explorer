@@ -101,7 +101,7 @@ Settings live in `config.py` and in environment variables. Nothing needs setting
 | Variable | Needed | Purpose |
 | --- | --- | --- |
 | `FLASK_CONFIG` | No | `development` (default, debug on), `production` (debug off) or `testing` (uses `test.db`) |
-| `SECRET_KEY` | In production | Flask secret key. Development falls back to a placeholder |
+| `SECRET_KEY` | In production | Flask secret key. Development falls back to a placeholder. With `FLASK_CONFIG=production` the app refuses to start unless it is set |
 | `DATABASE` | No | Path to the SQLite file. Defaults to `property.db` in the project folder |
 | `GROQ_API_KEY` | For commentary | Groq API key. Without it the app still works and the commentary panel shows an "unavailable" notice |
 | `COMMENTARY_MODEL` | No | Overrides the commentary model (default `openai/gpt-oss-20b`) |
@@ -170,13 +170,13 @@ Live site: https://chrisbowes.pythonanywhere.com
 
 ### Limits of the automated deployment
 
-- **New packages are not installed by a deploy.** Before merging a pull request that changes `requirements.txt`, run `pip install --no-cache-dir -r requirements.txt` in the server virtualenv first. Otherwise the new code cannot import the package and every page returns an error. This happened twice during the project (matplotlib and requests).
+- **New packages are not installed by a deploy.** Before merging a pull request that changes `requirements.txt`, run `pip install --no-cache-dir -r requirements.txt` in the server virtualenv first. Otherwise the new code cannot import the package and every page returns an error. This happened on 26 November, when `requests` reached the server before it was installed.
 - **The database is not rebuilt by a deploy.** If the schema or data changes, run the scripts in step 2 on the server by hand.
 - **Disk space is limited to 512 MB** on the free tier. Check it with `du -sh ~`. Use `--no-cache-dir` with pip and do not keep the unzipped CSV on the server.
 
 Manual fallback: in a PythonAnywhere Bash console run `cd irish-property-price-explorer && git pull`, then click Reload on the Web tab.
 
-Disk usage on 26 November 2026: [436] MB of 512 MB.
+Disk usage on 26 November 2026: 436 MB of 512 MB.
 
 ## Project status
 
