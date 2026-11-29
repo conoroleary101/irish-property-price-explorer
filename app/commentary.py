@@ -17,15 +17,12 @@ from .cache import fingerprint, get_cached, put_cached
 
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_MODEL = "openai/gpt-oss-20b"
-# gpt-oss models reason before answering, and the reasoning counts towards
-# max_tokens. At default effort the reasoning used the whole budget and the
-# answer came back empty (tested on PythonAnywhere, 26 November 2026), so
-# these models are asked for low effort and given a larger token budget.
+
 REASONING_MODEL_PREFIX = "openai/gpt-oss"
 MAX_TOKENS = 400
 DEFAULT_TIMEOUT = 10  # seconds
 
-# Shown by callers that want text rather than None when there is no commentary.
+
 FALLBACK_COMMENTARY = (
     "Commentary is temporarily unavailable. Use the sales and summary figures "
     "below to interpret the results."
@@ -40,8 +37,7 @@ SYSTEM_PROMPT = (
     "not speculate about why prices are what they are."
 )
 
-# Successful answers only. Failures are never cached, so a brief outage does
-# not leave a selection without commentary until the app restarts.
+
 _commentary_cache = {}
 _cache_lock = Lock()
 
