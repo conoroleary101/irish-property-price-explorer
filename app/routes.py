@@ -3,6 +3,7 @@ from flask import Blueprint, Response, render_template, request
 from .charts import median_price_by_year, render_trend_chart
 from .commentary import generate_commentary
 from .queries import (
+    _app_cache,
     get_counties,
     get_county_comparison,
     get_property_types,
@@ -175,10 +176,24 @@ def compare():
 def trend_chart():
     filters = read_filters()
     label = filters.get("county", "All counties")
-    png = render_trend_chart(
-        {label: median_price_by_year(filters)},
-        f"Median sale price per year: {label}",
-    )
+
+    def draw():
+        return render_trend_chart(
+            {label: median_price_by_year(filters)},
+            f"Median sale price per year: {label}",
+        )
+
+    # The unfiltered chart is what every visitor to the home page loads first,
+    # and it took 2.62 s on the live server. It only changes when the data is
+    # reloaded, so draw it once per worker. Filtered charts are still drawn
+    # fresh, since there are too many combinations to keep.
+    if filters:
+        png = draw()
+    else:
+        cache = _app_cache()
+        if "trend_all" not in cache:
+            cache["trend_all"] = draw()
+        png = cache["trend_all"]
     return Response(png, mimetype="image/png")
 
 
