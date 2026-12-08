@@ -9,11 +9,23 @@
 </head>
 <body>
     <header>
-        <h1>Irish Property Price Explorer</h1>
+        <div class="logo">
+            <h1>Irish Property Price Explorer</h1>
+        </div>
         <nav>
             <ul>
-                <li><a href="{{ url_for('main.index') }}">Home</a></li>
-                <!-- Add other links here later -->
+                <li>
+                    <a href="{{ url_for('main.index') }}" 
+                       class="{% if request.endpoint == 'main.index' %}active{% endif %}">
+                       Home
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('main.compare') }}" 
+                       class="{% if request.endpoint == 'main.compare' %}active{% endif %}">
+                       Compare Counties
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
